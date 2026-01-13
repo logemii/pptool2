@@ -15,14 +15,14 @@
       pkgs.stdenv.mkDerivation {
         name = "pptool2";
         src = self;
-        nativeBuildInputs = with pkgs; [ sdl3 gnumake gcc ];
-        buildInputs = with pkgs; [ sdl3 ];
+        nativeBuildInputs = with pkgs; [ sdl3 sdl3-image gnumake gcc ];
+        buildInputs = with pkgs; [ sdl3 sdl3-image ];
         buildPhase = "make setup; make buildRelease";
         installPhase = "mkdir -p $out/bin; install -t $out/bin dist/pptool2";
       };
 
     devShells.${system}.default = pkgs.mkShell {
-      packages = with pkgs; [ sdl3 bear clang-tools gdb ];
+      packages = with pkgs; [ sdl3 sdl3-image bear clang-tools gdb ];
     };
   };
 }

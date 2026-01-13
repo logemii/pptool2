@@ -1,4 +1,4 @@
-LIBS := -lSDL3
+LIBS := -lSDL3 -lSDL3_image
 INCLUDE := -Isrc
 CFLAGS := -std=c23 -O3 -Wall -Wextra -Wpedantic
 CXXFLAGS := -std=c++23 -Wall -Wextra -Wpedantic -Wold-style-cast
